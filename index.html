@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/barnacle-boy" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="packs.css?v=16">
 </head>
 <body>
 <header>
@@ -20,17 +21,16 @@
   <div class="brand"><img class="logo" src="demon.svg" alt=""><h1>Demon Gacha</h1></div>
   <div id="coins" aria-live="polite"></div>
 </header>
+<nav id="tabs" aria-label="Secciones">
+  <button type="button" data-tab="shop" class="on" data-i="shop">Sobres</button>
+  <button type="button" data-tab="album" data-i="album">Álbum</button>
+  <button type="button" data-tab="games" data-i="games">Minijuegos</button>
+  <button type="button" data-tab="trades" data-i="trades">Tradeos</button>
+  <button type="button" data-tab="codes" data-i="codes">Códigos</button>
+</nav>
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="drawerhead"><img class="logo" src="demon.svg" alt=""><b>Demon Gacha</b></div>
-  <nav>
-    <button data-tab="shop" class="on" data-i="shop">Sobres</button>
-    <button data-tab="store" data-i="store">Tienda</button>
-    <button data-tab="album" data-i="album">Álbum</button>
-    <button data-tab="games" data-i="games">Minijuegos</button>
-    <button data-tab="trades" data-i="trades">Tradeos</button>
-    <button data-tab="codes" data-i="codes">Códigos</button>
-  </nav>
   <div class="prefs" id="prefs">
     <span id="who"></span>
     <button id="auth" type="button"></button>
@@ -60,26 +60,33 @@
 
 <main>
   <section id="shop">
-    <div class="hero">
-      <button class="pack free" id="free1" disabled><span class="packname" data-i="freeName"></span><img class="demon" src="demon.svg" alt="" draggable="false"><b id="freecount"></b><span class="percards" data-i="perPack"></span><span class="swipe" data-i="tap"></span></button>
+    <p class="tagline" data-i="tagline"></p>
+    <div class="seg" role="group">
+      <button type="button" data-show="free" aria-pressed="true" data-i="slotFree"></button>
+      <button type="button" data-show="paid" aria-pressed="false" data-i="slotPaid"></button>
+    </div>
+    <div class="packs" data-show="free">
+      <div class="slot freeslot">
+        <div class="hero">
+          <button class="pack free" id="free1" disabled><span class="packname" data-i="freeName"></span><img class="demon" src="demon.svg" alt="" draggable="false"><b id="freecount"></b><span class="percards" data-i="perPack"></span><span class="swipe" data-i="tap"></span></button>
+        </div>
+        <button id="freeall" class="wide big" disabled></button>
+      </div>
+      <div class="slot paidslot">
+        <div class="hero">
+          <button class="pack paid" id="pull1" disabled><span class="packname" data-i="paidName"></span><img class="demon" src="demon.svg" alt="" draggable="false"><b class="price">100</b><span class="percards" data-i="perPack"></span><span class="swipe" data-i="tap"></span></button>
+        </div>
+        <button id="pull10" class="wide big" data-i="pull10" disabled></button>
+      </div>
     </div>
     <div class="counter">
       <div id="ring"><b id="packnum"></b></div>
       <div><span data-i="freeLabel"></span><p id="freeinfo"></p></div>
     </div>
-    <button id="freeall" class="wide big" disabled></button>
     <button id="daily" class="wide"></button>
+    <div id="pitybar" aria-hidden="true"><i></i></div>
     <p class="muted" id="pity"></p>
     <details><summary data-i="odds">Probabilidades</summary><ul id="odds"></ul></details>
-  </section>
-
-  <section id="store" hidden>
-    <h2 data-i="store"></h2>
-    <p class="muted" data-i="storeHint"></p>
-    <div class="hero">
-      <button class="pack paid" id="pull1" disabled><span class="packname" data-i="paidName"></span><img class="demon" src="demon.svg" alt="" draggable="false"><b class="price">100</b><span class="percards" data-i="perPack"></span><span class="swipe" data-i="tap"></span></button>
-    </div>
-    <button id="pull10" class="wide big" data-i="pull10" disabled></button>
   </section>
 
   <section id="album" hidden>
@@ -161,6 +168,7 @@
   <p id="counter" aria-live="polite"></p>
   <button id="skip" type="button" class="wide" data-i="skip"></button>
   <div id="result" class="grid"></div>
+  <div id="summary" hidden></div>
   <button id="closeopen" type="button" class="wide big" data-i="close"></button>
 </dialog>
 <div id="toasts" role="status" aria-live="polite"></div>
@@ -171,6 +179,7 @@
 <script src="sfx.js?v=15"></script>
 <script src="app.js?v=15"></script>
 <script src="ui.js?v=15"></script>
+<script src="packs.js?v=16"></script>
 <script type="module" src="online.js?v=15"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+/* Sobres v2 y navegación. Se carga después de style.css y lo complementa. */
+
+/* ---------- Barra de secciones ---------- */
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:row;gap:0;padding:0 4px env(safe-area-inset-bottom);background:var(--panel);border-top:4px solid var(--ink)}
+#tabs button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:6px 2px;border:0;border-radius:0;box-shadow:none;background:none;color:var(--muted);font-size:.72rem;text-align:center}
+#tabs button::before{width:auto;font-size:1.45rem;line-height:1;filter:grayscale(.6)}
+#tabs button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+#tabs button.on::before{filter:none}
+#tabs button:active:enabled{transform:scale(.94);box-shadow:none}
+html:not([data-session=ready]) #tabs{display:none}
+
+/* ---------- Portada: sobres ---------- */
+.tagline{margin:6px 0 2px;text-align:center;color:var(--muted)}
+.seg{display:flex;gap:10px;margin:8px 0 2px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--accent);color:#241000}
+.slot{display:flex;flex-direction:column;align-items:center}
+.slot .wide{max-width:340px}
+@media (max-width:899px){
+  .packs[data-show=free] .paidslot,.packs[data-show=paid] .freeslot{display:none}
+}
+
+/* Aspecto de sobre de foil: marco interior y un destello que cruza de vez en cuando */
+.pack::before{content:'';position:absolute;inset:18px 12px;border:3px solid #ffffff55;border-radius:4px;pointer-events:none}
+.pack::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,#ffffff55 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:foil 3.8s ease-in-out infinite}
+.pack:disabled::after{animation:none;opacity:0}
+.pack.paid::before{border-color:#fff0a0aa}
+@keyframes foil{55%,100%{background-position:-130% 0}}
+
+/* Medidor de la garantía */
+#pitybar{--p:0;height:16px;margin:12px 0 2px;overflow:hidden;border:3px solid var(--ink);border-radius:99px;background:var(--card)}
+#pitybar i{display:block;height:100%;width:calc(var(--p) * 100%);background:linear-gradient(90deg,#ffc928,#ff8a1f);transition:width .4s}
+
+/* ---------- Apertura: la luz del corte anuncia la mejor carta ---------- */
+#anim .body::before{background:#fff;box-shadow:0 0 18px 6px var(--glow,#ffd95a)}
+#anim::before{content:'';position:absolute;left:50%;top:50%;width:260px;height:260px;translate:-50% -50%;z-index:-1;border-radius:50%;background:radial-gradient(circle,var(--glow,#ffd95a) 0,transparent 68%);opacity:0;transition:opacity .5s;pointer-events:none}
+#anim.dragging::before{opacity:calc(var(--p) * .6)}
+#anim.torn::before{opacity:.85}
+#anim[data-best="4"]::before,#anim[data-best="5"]::before,#anim[data-best="6"]::before{width:340px;height:340px}
+
+/* Resumen al terminar */
+#summary{display:grid;gap:4px;margin:12px 0 4px;padding:10px 12px;border:3px solid var(--ink);border-left:10px solid var(--c,var(--accent));border-radius:14px;background:var(--card)}
+#summary small{color:var(--muted)}
+#summary strong{font-size:1.15rem;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{padding:2px 10px;border:2px solid var(--ink);border-radius:99px;background:var(--panel);font:800 .8rem var(--body)}
+.chips .holochip{background:linear-gradient(100deg,#ff9ac1,#ffe27a,#8dffc9,#8bdcff,#d2a6ff);color:#160a2c}
+
+/* ---------- Pantallas grandes: sitio más ancho y pestañas arriba ---------- */
+@media (min-width:900px){
+  body{max-width:980px;padding-bottom:32px}
+  #tabs{position:static;margin:0 -16px 14px;padding:0;border-top:0;border-bottom:4px solid var(--ink)}
+  #tabs button{flex-direction:row;gap:10px;min-height:54px;font-size:1.05rem}
+  #tabs button::before{font-size:1.2rem}
+  .seg{display:none}
+  .packs{display:flex;justify-content:center;gap:56px}
+  .slot{width:310px}
+  main>section:not(#shop):not(#album){max-width:560px;margin-inline:auto}
+}
