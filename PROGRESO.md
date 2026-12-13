@@ -27,6 +27,19 @@ Pruebas: 27/27 HOLO (2 millones de cartas) y 64/64 de la Fase 1, con Firebase si
 Nota: una pestaña abierta con la versión anterior puede borrar las marcas HOLO al guardar; recargar tras publicar.
 Si se revierte HOLO, las marcas HOLO guardadas se pierden en cuanto la versión anterior guarde.
 
+## Sobres v2 (rama `mejora-sobres`, sin publicar)
+Solo interfaz: no cambia ninguna probabilidad, precio, garantía ni dato guardado. Reglas de Firestore sin cambios.
+
+- Al romper el sobre, la luz del corte tiene el color de la mejor carta que trae (gris, azul, morado, dorado, rojo, verde agua, cian).
+- Resumen al voltear todas las cartas: mejor carta, nuevas, repetidas con monedas ganadas y HOLO.
+- Medidor de la garantía de Legendaria en la portada.
+- Sobre gratis y sobre de monedas juntos en la portada (selector en pantallas chicas, lado a lado en grandes). Se quitó la pestaña Tienda.
+- Sobres con marco y destello de foil.
+- Barra de pestañas inferior en móvil y superior en pantallas anchas; el menú ☰ queda solo para cuenta, idioma, tema y sonido.
+
+Archivos: index.html, packs.js (nuevo), packs.css (nuevo). app.js y style.css no se tocaron: packs.js envuelve `openPack`, `count` y `header`.
+Pruebas: solo comprobación de sintaxis; falta probar en navegador a 360 y 1280 px.
+
 ## Pendiente
 - Servidor (Cloudflare Workers + Firestore): primero diseño técnico, sin implementar.
 - Resto de fases según el diagnóstico.
